@@ -1,0 +1,28 @@
+services:
+  briefly:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: briefly-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-gemini}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      - GEMINI_BASE_URL=${GEMINI_BASE_URL:-https://generativelanguage.googleapis.com/v1beta}
+      - GEMINI_PROXY_TARGET=${GEMINI_PROXY_TARGET:-}
+      - GEMINI_PROXY_SECRET=${GEMINI_PROXY_SECRET:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      - SESSION_SECRET=${SESSION_SECRET:-}
+      - COOKIE_SECURE=${COOKIE_SECURE:-false}
+      - DATABASE_PATH=/app/data/briefly.db
+      - FRONTEND_DIST_DIR=/app/frontend/dist
+    volumes:
+      - briefly_data:/app/data
+
+volumes:
+  briefly_data:

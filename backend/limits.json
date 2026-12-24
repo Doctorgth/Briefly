@@ -1,0 +1,6 @@
+{
+  "max_tokens_per_request": 30000,
+  "max_requests_per_hour": 20,
+  "max_requests_per_day": 60,
+  "tokenizer_encoding": "cl100k_base"
+}
